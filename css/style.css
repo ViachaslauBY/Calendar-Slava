@@ -411,61 +411,182 @@ body {
 }
 
 /* АДАПТИВ */
+/* АДАПТИВ ДЛЯ МОБИЛЬНЫХ */
 @media (max-width: 480px) {
   body {
     padding: 10px;
+    align-items: flex-start; /* Прижимаем к верху на мобильных */
   }
+
+  .container {
+    max-height: none; /* Убираем ограничение высоты */
+    height: auto;
+  }
+
+  .calendar {
+    border-radius: 16px;
+  }
+
   .calendar-header {
-    padding: 14px 16px;
+    padding: 16px 18px;
   }
+
+  .calendar-header h2 {
+    font-size: 20px; /* Увеличиваем заголовок */
+  }
+
+  .nav-btn {
+    width: 40px; /* Увеличиваем кнопки */
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .calendar-weekdays {
+    padding: 12px 10px 10px;
+  }
+
+  .calendar-weekdays div {
+    font-size: 13px; /* Увеличиваем дни недели */
+  }
+
+  .calendar-days {
+    height: 340px; /* Увеличиваем высоту календаря */
+    padding: 12px;
+    gap: 6px; /* Увеличиваем отступы между ячейками */
+  }
+
+  .day-cell {
+    font-size: 16px; /* Увеличиваем шрифт дат */
+    border-radius: 10px;
+    max-height: 46px;
+    border-width: 2px;
+  }
+
+  .calculator {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .calculator-title {
+    font-size: 19px;
+    margin-bottom: 18px;
+  }
+
+  .entries-list {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .entry-item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .entry-date {
+    font-size: 15px;
+    min-width: 85px;
+  }
+
+  .entry-input {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .delete-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .total-section {
+    padding: 18px;
+  }
+
+  .total-label {
+    font-size: 17px;
+  }
+
+  .total-amount {
+    font-size: 22px;
+  }
+
+  .legends {
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .legend {
+    padding: 12px 16px;
+  }
+
+  .legend-box {
+    width: 18px;
+    height: 18px;
+  }
+
+  .legend-text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calendar-days {
+    height: 300px;
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .day-cell {
+    font-size: 15px;
+    max-height: 42px;
+  }
+
   .calendar-header h2 {
     font-size: 18px;
   }
-  .calendar-days {
-    height: 280px;
-    padding: 8px;
-    gap: 3px;
-  }
-  .day-cell {
-    font-size: 14px;
-    border-radius: 8px;
-    max-height: 38px;
-  }
-  .calculator {
-    padding: 15px;
-  }
-  .entry-item {
-    flex-wrap: wrap;
-  }
-  .entry-date {
-    width: 100%;
-    margin-bottom: 5px;
+
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
   }
 }
 
 @media (max-width: 320px) {
+  body {
+    padding: 8px;
+  }
+
+  .calendar-days {
+    height: 280px;
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .day-cell {
+    font-size: 14px;
+    max-height: 38px;
+    border-width: 1.5px;
+  }
+
   .calendar-header h2 {
     font-size: 16px;
   }
+
   .nav-btn {
     width: 32px;
     height: 32px;
     font-size: 16px;
   }
+
   .calendar-weekdays div {
     font-size: 11px;
   }
-  .calendar-days {
-    height: 240px;
-  }
-  .day-cell {
-    font-size: 13px;
-    border-width: 1.5px;
-    max-height: 32px;
-  }
+
   .total-amount {
-    font-size: 18px;
+    font-size: 20px;
   }
+
   .legend-text {
     font-size: 12px;
   }
