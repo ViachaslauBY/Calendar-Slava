@@ -24,7 +24,7 @@ function isArsenShift(year, month, day) {
 }
 
 // --- СМЕНЫ АДЕКВАТНОГО ---
-// Паттерн: 2 дня работы / 2 дня отдыха, начиная с 30 ноября 2026 (через день после Арсена)
+// Паттерн: 2 дня работы / 2 дня отдыха, начиная с 30 ноября 2026
 const ADEQUATE_BASE_DATE = new Date(2026, 10, 30);
 
 function isAdequateShift(year, month, day) {
@@ -42,7 +42,6 @@ let currentYear = START_YEAR;
 let selectedDates = JSON.parse(localStorage.getItem('selectedCalendarDates')) || [];
 let earningsData = JSON.parse(localStorage.getItem('earningsData')) || {};
 
-// Состояние видимости смен (по умолчанию выключено)
 let showArsen = JSON.parse(localStorage.getItem('showArsen')) || false;
 let showAdequate = JSON.parse(localStorage.getItem('showAdequate')) || false;
 
@@ -98,7 +97,6 @@ function renderCalendar() {
 
         const dateKey = formatDateKey(currentYear, currentMonth, day);
 
-        // Проверяем смены только если они включены
         if (showArsen && isArsenShift(currentYear, currentMonth, day)) {
             dayCell.classList.add('arsen-shift');
         }
@@ -107,7 +105,6 @@ function renderCalendar() {
             dayCell.classList.add('adequate-shift');
         }
 
-        // Проверяем выбор пользователя
         if (selectedDates.includes(dateKey)) {
             dayCell.classList.add('selected');
         }
