@@ -12,7 +12,7 @@
 html,
 body {
   height: 100%;
-  overflow: hidden; /* запрещаем скролл страницы */
+  overflow: hidden;
 }
 
 body {
@@ -24,7 +24,6 @@ body {
   color: #fff;
 }
 
-/* ГЛАВНЫЙ КОНТЕЙНЕР — фиксированная высота экрана */
 .container {
   width: 100%;
   max-width: 450px;
@@ -35,7 +34,7 @@ body {
   gap: 15px;
 }
 
-/* КАЛЕНДАРЬ — прижат к верху, не сжимается */
+/* КАЛЕНДАРЬ */
 .calendar {
   background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
   border-radius: 20px;
@@ -44,7 +43,7 @@ body {
     0 0 0 1px rgba(212, 175, 55, 0.1);
   overflow: hidden;
   border: 1px solid rgba(212, 175, 55, 0.2);
-  flex-shrink: 0; /* не сжимается */
+  flex-shrink: 0;
 }
 
 .calendar-header {
@@ -108,14 +107,13 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* Сетка всегда 6 строк = стабильная высота */
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   grid-template-rows: repeat(6, 1fr);
   gap: 4px;
   padding: 10px;
-  height: 320px; /* фиксированная высота — календарь не прыгает */
+  height: 320px;
 }
 
 .day-cell {
@@ -129,7 +127,7 @@ body {
   color: #fff;
   cursor: pointer;
   transition: all 0.2s ease;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   position: relative;
   max-height: 44px;
 }
@@ -137,20 +135,41 @@ body {
 .day-cell:hover:not(.empty):not(.other-month) {
   background: rgba(212, 175, 55, 0.1);
   transform: translateY(-2px);
-  border-color: rgba(212, 175, 55, 0.3);
 }
 
 .day-cell.empty {
   cursor: default;
 }
 
-/* Дни следующего/прошлого месяца — серые и неактивные */
 .day-cell.other-month {
   color: #444;
   cursor: default;
   pointer-events: none;
 }
 
+/* ГОЛУБАЯ РАМКА — смены Арсена */
+.day-cell.arsen-shift {
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+}
+
+.day-cell.arsen-shift:hover:not(.selected) {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: #7dd3fc;
+}
+
+/* ЗЕЛЁНАЯ РАМКА — смены Адекватного */
+.day-cell.adequate-shift {
+  border-color: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.25);
+}
+
+.day-cell.adequate-shift:hover:not(.selected) {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: #86efac;
+}
+
+/* ВЫБРАННАЯ ДАТА (золото) — приоритет над рамками */
 .day-cell.selected {
   background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
   color: #000;
@@ -159,7 +178,7 @@ body {
   box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
 }
 
-/* КАЛЬКУЛЯТОР — занимает оставшееся место и скроллится */
+/* КАЛЬКУЛЯТОР */
 .calculator {
   background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
   border-radius: 20px;
@@ -169,7 +188,7 @@ body {
     0 0 0 1px rgba(212, 175, 55, 0.1);
   border: 1px solid rgba(212, 175, 55, 0.2);
   flex: 1;
-  min-height: 0; /* важно для flex-скролла */
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -195,7 +214,6 @@ body {
   margin-bottom: 15px;
 }
 
-/* Кастомный скроллбар */
 .entries-list::-webkit-scrollbar {
   width: 6px;
 }
@@ -262,7 +280,6 @@ body {
   color: #666;
 }
 
-/* Убираем стрелочки у number input */
 .entry-input::-webkit-outer-spin-button,
 .entry-input::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -316,6 +333,81 @@ body {
   font-weight: 700;
   color: #d4af37;
   text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* ЛЕГЕНДЫ */
+.legends {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.legend:hover {
+  transform: translateX(2px);
+}
+
+.legend.disabled {
+  opacity: 0.4;
+}
+
+.legend.disabled .legend-box {
+  border-style: dashed;
+}
+
+.legend.arsen {
+  background: rgba(56, 189, 248, 0.05);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.legend.arsen:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.legend.adequate {
+  background: rgba(74, 222, 128, 0.05);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.legend.adequate:hover {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+.legend-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.legend-box.arsen {
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.3);
+}
+
+.legend-box.adequate {
+  border: 1.5px solid #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.3);
+}
+
+.legend-text {
+  font-size: 13px;
+  color: #94a3b8;
+  letter-spacing: 0.3px;
 }
 
 /* АДАПТИВ */
@@ -373,5 +465,8 @@ body {
   }
   .total-amount {
     font-size: 18px;
+  }
+  .legend-text {
+    font-size: 12px;
   }
 }
