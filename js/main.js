@@ -73,12 +73,18 @@ function saveData() {
 }
 
 function applyTheme() {
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  
   if (currentTheme === 'dark') {
     document.body.classList.add('dark-theme');
     themeIcon.textContent = '☀️';
+    // Чёрная полоса сверху для тёмной темы
+    if (themeColorMeta) themeColorMeta.setAttribute('content', '#0a0a0a');
   } else {
     document.body.classList.remove('dark-theme');
     themeIcon.textContent = '🌙';
+    // Кремовая полоса сверху для светлой темы
+    if (themeColorMeta) themeColorMeta.setAttribute('content', '#F5F0E8');
   }
 }
 
