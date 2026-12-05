@@ -1,22 +1,23 @@
-const CACHE_NAME = 'calendar-v1';
+const CACHE_NAME = 'calendar-v2';
 const ASSETS = [
   './',
   './index.html',
-  './css/style.css',
   './css/normalize.css',
+  './css/style.css',
   './js/main.js',
-  './manifest.json',
-  './img/calendar_icon_192x192.png',
-  './img/calendar_icon_512x512.png'
+  './manifest.json'
 ];
 
-// Установка — кэшируем все файлы
+// Установка — кэшируем файлы
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS);
+      return cache.addAll(ASSETS).catch(err => {
+        console.warn('Не все файлы закэшированы:', err);
+      });
     })
   );
+  self.skipWaiting();
 });
 
 // Активация — удаляем старые кэши
@@ -28,9 +29,10 @@ self.addEventListener('activate', (event) => {
       );
     })
   );
+  self.clients.claim();
 });
 
-// Перехват запросов — отдаём из кэша если нет сети
+// Перехват запросов
 self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((response) => {
