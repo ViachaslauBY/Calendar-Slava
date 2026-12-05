@@ -115,7 +115,9 @@ function handleDayClick(dateKey) {
   const isVacation = vacationDates.includes(dateKey);
 
   if (currentMode === 'earnings') {
-    if (isVacation) return; // нельзя на отпуск
+    // Заработок НЕЛЬЗЯ ставить на отпуск
+    if (isVacation) return;
+    
     if (isEarning) {
       earningsDates = earningsDates.filter(d => d !== dateKey);
       delete earningsData[dateKey];
@@ -123,8 +125,9 @@ function handleDayClick(dateKey) {
       earningsDates.push(dateKey);
       if (earningsData[dateKey] === undefined) earningsData[dateKey] = 0;
     }
-  } else if (currentMode === 'penalties') {
-    if (isVacation) return; // нельзя на отпуск
+  } 
+  else if (currentMode === 'penalties') {
+    // Штраф можно ставить ВЕЗДЕ — никаких проверок!
     if (isPenalty) {
       penaltyDates = penaltyDates.filter(d => d !== dateKey);
       delete penaltyData[dateKey];
@@ -132,8 +135,11 @@ function handleDayClick(dateKey) {
       penaltyDates.push(dateKey);
       if (penaltyData[dateKey] === undefined) penaltyData[dateKey] = 0;
     }
-  } else if (currentMode === 'vacation') {
-    if (isEarning || isPenalty) return; // нельзя если есть заработок или штраф
+  } 
+  else if (currentMode === 'vacation') {
+    // Отпуск НЕЛЬЗЯ ставить только на заработок (на штраф МОЖНО)
+    if (isEarning) return;
+    
     if (isVacation) {
       vacationDates = vacationDates.filter(d => d !== dateKey);
     } else {
