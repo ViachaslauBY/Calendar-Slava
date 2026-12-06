@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calendar-v7';
+const CACHE_NAME = 'calendar-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,9 @@ const ASSETS = [
   './img/icon-mode.png',
   './img/icon-penalty.png',
   './img/icon-vacation.png',
-  './img/calendar_icon_192x192.png'
+  './img/calendar_icon_192x192.png',
+  './img/icon-work.png',
+  './img/icon-charts.png',
 ];
 
 // Установка — кэшируем файлы

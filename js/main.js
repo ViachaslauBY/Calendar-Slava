@@ -371,9 +371,10 @@ function renderCharts() {
   statVacationDaysEl.textContent = `${vacationDays} ${getDaysWord(vacationDays)}`;
   statAvgPerDayEl.textContent = `${avgPerDay.toLocaleString('ru-RU')} Br/день`;
 
-  // Прогресс-бар
-  const progress = Math.min((totalEarnings / MONTHLY_GOAL) * 100, 100);
-  const remaining = Math.max(MONTHLY_GOAL - totalEarnings, 0);
+    // Прогресс-бар (учитываем штрафы!)
+  const netEarnings = totalEarnings - totalPenalties;  // итого за вычетом штрафов
+  const progress = Math.min((netEarnings / MONTHLY_GOAL) * 100, 100);
+  const remaining = Math.max(MONTHLY_GOAL - netEarnings, 0);
 
   progressFillEl.style.width = `${progress}%`;
   
@@ -381,7 +382,7 @@ function renderCharts() {
   progressFillEl.classList.remove('low', 'mid', 'high', 'done');
   
   // Добавляем нужный класс
-  if (totalEarnings >= MONTHLY_GOAL) {
+  if (netEarnings >= MONTHLY_GOAL) {
     progressFillEl.classList.add('done');
   } else if (progress >= 80) {
     progressFillEl.classList.add('high');
@@ -391,8 +392,8 @@ function renderCharts() {
     progressFillEl.classList.add('low');
   }
 
-  progressTextEl.textContent = `${totalEarnings.toLocaleString('ru-RU')} / ${MONTHLY_GOAL.toLocaleString('ru-RU')} Br (${Math.round(progress)}%)`;
-  progressRemainingEl.textContent = totalEarnings >= MONTHLY_GOAL 
+  progressTextEl.textContent = `${netEarnings.toLocaleString('ru-RU')} / ${MONTHLY_GOAL.toLocaleString('ru-RU')} Br (${Math.round(progress)}%)`;
+  progressRemainingEl.textContent = netEarnings >= MONTHLY_GOAL 
     ? '🏆 Цель достигнута!' 
     : `Осталось: ${remaining.toLocaleString('ru-RU')} Br`;
 }
