@@ -5,7 +5,11 @@ const ASSETS = [
   './css/normalize.css',
   './css/style.css',
   './js/main.js',
-  './manifest.json'
+  './manifest.json',
+  './img/icon-earnings.png',
+  './img/icon-mode.png',
+  './img/icon-penalty.png',
+  './img/icon-vacation.png'
 ];
 
 // Установка — кэшируем файлы

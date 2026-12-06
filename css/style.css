@@ -371,6 +371,15 @@ body {
   flex-shrink: 0;
 }
 
+.title-icon {
+  width: 24px; /* ширина — задай свою */
+  height: auto; /* высота подстроится автоматически */
+  vertical-align: middle;
+  margin-right: 8px;
+  object-fit: contain;
+  display: inline-block;
+}
+
 .modes {
   display: flex;
   gap: 6px;
@@ -401,6 +410,16 @@ body {
   background: var(--bg-mode-active);
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.mode-icon {
+  width: 18px;
+  height: auto;
+  vertical-align: middle;
+  margin-right: 4px;
+  object-fit: contain;
+  display: inline-block;
+  pointer-events: none; /* чтобы клик по иконке не мешал кнопке */
 }
 
 .columns {
@@ -751,7 +770,7 @@ body {
   .calendar-days {
     height: auto;
     padding: 8px;
-    gap: 6px;
+    gap: 10px;
   }
 
   .day-cell {
