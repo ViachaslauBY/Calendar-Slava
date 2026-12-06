@@ -369,15 +369,19 @@ body {
   text-align: center;
   margin-bottom: 10px;
   flex-shrink: 0;
+
+  /* Flexbox для центрирования иконки и текста */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .title-icon {
-  width: 24px; /* ширина — задай свою */
-  height: auto; /* высота подстроится автоматически */
-  vertical-align: middle;
-  margin-right: 8px;
+  height: 22px;
+  width: auto;
   object-fit: contain;
-  display: inline-block;
+  /* Убираем vertical-align и margin — flexbox сам всё выровняет */
 }
 
 .modes {
@@ -399,6 +403,12 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+
+  /* Flexbox для центрирования */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
 
 .mode-btn:hover {
@@ -413,13 +423,11 @@ body {
 }
 
 .mode-icon {
-  width: 18px;
-  height: auto;
-  vertical-align: middle;
-  margin-right: 4px;
+  height: 16px;
+  width: auto;
   object-fit: contain;
-  display: inline-block;
-  pointer-events: none; /* чтобы клик по иконке не мешал кнопке */
+  pointer-events: none;
+  /* Убираем vertical-align и margin — flexbox сам всё выровняет */
 }
 
 .columns {
