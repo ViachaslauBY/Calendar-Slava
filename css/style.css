@@ -1033,7 +1033,7 @@ body {
 .weekly-breakdown {
   background: var(--bg-card);
   border-radius: 14px;
-  padding: 14px;
+  padding: 10px;
   margin-bottom: 7px;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card-mobile);
@@ -1086,7 +1086,7 @@ body {
 .month-record {
   background: var(--bg-card);
   border-radius: 14px;
-  padding: 14px;
+  padding: 10px;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card-mobile);
   width: 100%;
@@ -1375,7 +1375,7 @@ body {
   }
 
   .goal-card {
-    padding: 12px;
+    padding: 10px;
   }
   .goal-header {
     margin-bottom: 10px;

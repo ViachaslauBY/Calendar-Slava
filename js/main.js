@@ -531,6 +531,21 @@ function renderWeeklyBreakdown() {
     }
   });
   
+  // Вычитаем штрафы по неделям
+  penaltyDates.forEach(dateKey => {
+    const [y, m, d] = dateKey.split('-').map(Number);
+    if (y === chartsYear && m - 1 === chartsMonth) {
+      const date = new Date(y, m - 1, d);
+      const amount = penaltyData[dateKey] || 0;
+      
+      weeks.forEach(week => {
+        if (date >= week.start && date <= week.end) {
+          week.earnings -= amount;  // ← просто вычитаем из заработка
+        }
+      });
+    }
+  });
+  
   // Рендерим список
   weeklyListEl.innerHTML = '';
   weeks.forEach((week, index) => {
