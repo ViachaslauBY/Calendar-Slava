@@ -374,9 +374,9 @@ function renderCharts() {
 
   statEarningsEl.textContent = `${totalEarnings.toLocaleString('ru-RU')} Br`;
   statPenaltiesEl.textContent = `${totalPenalties.toLocaleString('ru-RU')} Br`;
-  statWorkDaysEl.textContent = `${workDays} ${getDaysWord(workDays)}`;
-  statVacationDaysEl.textContent = `${vacationDays} ${getDaysWord(vacationDays)}`;
-  statAvgPerDayEl.textContent = `${avgPerDay.toLocaleString('ru-RU')} Br/день`;
+  statWorkDaysEl.textContent = `${workDays} ${getShiftsWord(workDays)}`;  // ← смены
+  statVacationDaysEl.textContent = `${vacationDays} ${getDaysWord(vacationDays)}`;  // ← дни (без изменений)
+  statAvgPerDayEl.textContent = `${avgPerDay.toLocaleString('ru-RU')} Br/смену`;
 
   // Прогресс-бар (с учётом штрафов)
   const netEarnings = totalEarnings - totalPenalties;
@@ -409,6 +409,15 @@ function getDaysWord(n) {
   if (lastOne === 1) return 'день';
   if (lastOne >= 2 && lastOne <= 4) return 'дня';
   return 'дней';
+}
+
+function getShiftsWord(n) {
+  const lastTwo = n % 100;
+  const lastOne = n % 10;
+  if (lastTwo >= 11 && lastTwo <= 19) return 'смен';
+  if (lastOne === 1) return 'смена';
+  if (lastOne >= 2 && lastOne <= 4) return 'смены';
+  return 'смен';
 }
 
 // --- ДВЕ НЕЗАВИСИМЫЕ ФУНКЦИИ ЛИСТАНИЯ ---

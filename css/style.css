@@ -174,7 +174,6 @@ body {
   justify-content: center;
   gap: 16px;
   padding: 8px 0 4px;
-  background: var(--bg-card-header);
 }
 
 .switch-btn {
@@ -795,41 +794,55 @@ body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  padding-left: 12px; /* ← отступы как в календаре */
+  padding-right: 12px;
 }
 
 .charts-screen {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  padding: 0 12px;
+  gap: 2px;
   width: 100%;
   flex: 1;
 }
 
 .charts-header {
   background: var(--bg-card);
-  border-radius: 16px;
-  padding: 14px 16px;
+
+  padding: 18px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1px solid var(--border-card);
-  box-shadow: var(--shadow-card-mobile);
+
   position: relative;
+  overflow: hidden;
 }
 
 .charts-header h2 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--accent);
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
   margin: 0;
+}
+
+/* Кнопка темы в графиках — на том же месте что в календаре */
+#themeToggleCharts.theme-toggle {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* Статистика */
 .stats-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 50% 50%; /* ← ровно по половине */
   gap: 10px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .stat-card {
@@ -842,6 +855,7 @@ body {
   flex-direction: column;
   gap: 10px;
   width: 100%;
+  max-width: 100%; /* ← не выходить за пределы */
   box-sizing: border-box;
 }
 
@@ -858,7 +872,7 @@ body {
 }
 
 .stat-icon-img {
-  height: 20px;
+  height: 30px;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -866,6 +880,7 @@ body {
 }
 
 .stat-value {
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-main);
 }
@@ -910,7 +925,7 @@ body {
 }
 
 .goal-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-main);
   display: flex;
@@ -918,7 +933,6 @@ body {
 }
 
 .goal-icon {
-  height: 22px;
   margin-right: 6px;
 }
 
@@ -965,6 +979,45 @@ body {
   justify-content: space-between;
   font-size: 12px;
   color: var(--text-secondary);
+}
+
+/* ============ ПРИНУДИТЕЛЬНОЕ ВЫРАВНИВАНИЕ ВКЛАДКИ ГРАФИКОВ ============ */
+
+#screenCharts {
+  width: 100%;
+}
+
+.charts-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+.charts-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* ← заставляет все элементы внутри растянуться на 100% */
+  width: 100% !important;
+  min-width: 100%;
+}
+
+.charts-header {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.stats-grid {
+  width: 100% !important;
+  grid-template-columns: 1fr 1fr; /* 1fr надежнее, чем 50%, учитывает gap */
+  box-sizing: border-box;
+}
+
+.stat-card,
+.avg-card,
+.goal-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
 }
 
 /* ============ МОБИЛЬНАЯ ВЕРСИЯ ============ */
@@ -1063,7 +1116,7 @@ body {
     border-radius: 12px;
     border: 1px solid var(--border-card);
     box-shadow: var(--shadow-card-mobile);
-    padding: 5px 10px;
+    padding: 5px;
     flex: 1;
     min-height: 0;
     display: flex;
@@ -1110,7 +1163,7 @@ body {
   }
 
   .entry-item {
-    padding: 4px;
+    padding: 2px;
     gap: 2px;
     border-radius: 6px;
   }
@@ -1118,7 +1171,7 @@ body {
     font-size: 10px;
   }
   .entry-input {
-    padding: 3px;
+    padding: 2px;
     font-size: 11px;
     border-radius: 4px;
   }
@@ -1161,15 +1214,36 @@ body {
 
   /* Графики мобильная */
   .charts-header {
-    padding: 10px 12px;
+    padding: 5px 12px;
+    border-radius: 12px;
   }
+
   .charts-header h2 {
-    font-size: 16px;
+    font-size: 15px;
+  }
+
+  #themeToggleCharts.theme-toggle {
+    right: 50px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 50% 50%;
+    gap: 8px;
+    width: 100%;
   }
 
   .stat-card {
     padding: 10px;
+    width: 100%;
   }
+
+  .charts-container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
   .stat-row {
     font-size: 12px;
     gap: 6px;
@@ -1177,16 +1251,10 @@ body {
   .stat-icon {
     font-size: 14px;
   }
-  .stat-icon-img {
-    height: 18px;
-  }
 
   .avg-card {
     padding: 10px;
     font-size: 13px;
-  }
-  .goal-icon {
-    height: 20px;
   }
 
   .goal-card {
@@ -1195,10 +1263,7 @@ body {
   .goal-header {
     margin-bottom: 10px;
   }
-  .goal-title,
-  .goal-amount {
-    font-size: 13px;
-  }
+
   .progress-bar {
     height: 10px;
     margin-bottom: 8px;
