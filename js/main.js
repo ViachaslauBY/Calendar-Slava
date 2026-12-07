@@ -400,6 +400,10 @@ function renderCharts() {
   progressRemainingEl.textContent = netEarnings >= MONTHLY_GOAL 
     ? '🏆 Цель достигнута!' 
     : `Осталось: ${remaining.toLocaleString('ru-RU')} Br`;
+
+    // Рендерим недельную разбивку и рекорд
+  renderWeeklyBreakdown();
+  renderMonthRecord();
 }
 
 function getDaysWord(n) {
@@ -471,6 +475,115 @@ legendAdequate.addEventListener('click', () => {
   updateLegends();
   renderCalendar();
 });
+
+// --- НОВОЕ: Недельная разбивка ---
+function getWeeksInMonth(year, month) {
+  const weeks = [];
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  
+  // Находим понедельник недели, в которую попадает первый день месяца
+  let currentDay = new Date(firstDay);
+  const dayOfWeek = currentDay.getDay(); // 0=вс, 1=пн, ..., 6=сб
+  const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  currentDay.setDate(currentDay.getDate() + mondayOffset);
+  
+  // Генерируем недели
+  while (currentDay <= lastDay) {
+    const weekStart = new Date(currentDay);
+    const weekEnd = new Date(currentDay);
+    weekEnd.setDate(weekEnd.getDate() + 6);
+    
+    // Определяем реальные границы недели в текущем месяце
+    const effectiveStart = weekStart < firstDay ? firstDay : weekStart;
+    const effectiveEnd = weekEnd > lastDay ? lastDay : weekEnd;
+    
+    weeks.push({
+      start: new Date(effectiveStart),
+      end: new Date(effectiveEnd),
+      earnings: 0,
+      days: 0
+    });
+    
+    currentDay.setDate(currentDay.getDate() + 7);
+  }
+  
+  return weeks;
+}
+
+function renderWeeklyBreakdown() {
+  const weeks = getWeeksInMonth(chartsYear, chartsMonth);
+  const weeklyListEl = document.getElementById('weeklyList');
+  
+  // Считаем заработок по неделям
+  earningsDates.forEach(dateKey => {
+    const [y, m, d] = dateKey.split('-').map(Number);
+    if (y === chartsYear && m - 1 === chartsMonth) {
+      const date = new Date(y, m - 1, d);
+      const amount = earningsData[dateKey] || 0;
+      
+      weeks.forEach(week => {
+        if (date >= week.start && date <= week.end) {
+          week.earnings += amount;
+          week.days++;
+        }
+      });
+    }
+  });
+  
+  // Рендерим список
+  weeklyListEl.innerHTML = '';
+  weeks.forEach((week, index) => {
+    const item = document.createElement('div');
+    item.className = 'weekly-item';
+    
+    const startStr = `${String(week.start.getDate()).padStart(2, '0')}.${String(week.start.getMonth() + 1).padStart(2, '0')}`;
+    const endStr = `${String(week.end.getDate()).padStart(2, '0')}.${String(week.end.getMonth() + 1).padStart(2, '0')}`;
+    
+    item.innerHTML = `
+      <span class="weekly-label">Неделя ${index + 1} (${startStr} - ${endStr})</span>
+      <span class="weekly-value ${week.earnings === 0 ? 'zero' : ''}">${week.earnings.toLocaleString('ru-RU')} Br</span>
+    `;
+    
+    weeklyListEl.appendChild(item);
+  });
+}
+
+// --- НОВОЕ: Рекорд месяца ---
+function renderMonthRecord() {
+  const monthEarnings = filterByMonth(earningsDates, chartsYear, chartsMonth);
+  
+  const bestShiftEl = document.getElementById('bestShift');
+  const worstShiftEl = document.getElementById('worstShift');
+  
+  if (monthEarnings.length === 0) {
+    bestShiftEl.textContent = '—';
+    worstShiftEl.textContent = '—';
+    return;
+  }
+  
+  let bestDate = null;
+  let bestAmount = 0;
+  let worstDate = null;
+  let worstAmount = Infinity;
+  
+  monthEarnings.forEach(dateKey => {
+    const amount = earningsData[dateKey] || 0;
+    
+    if (amount > bestAmount) {
+      bestAmount = amount;
+      bestDate = dateKey;
+    }
+    
+    if (amount < worstAmount) {
+      worstAmount = amount;
+      worstDate = dateKey;
+    }
+  });
+  
+  bestShiftEl.textContent = bestDate ? `${formatShortDate(bestDate)} — ${bestAmount.toLocaleString('ru-RU')} Br` : '—';
+  worstShiftEl.textContent = worstDate && worstAmount !== Infinity ? `${formatShortDate(worstDate)} — ${worstAmount.toLocaleString('ru-RU')} Br` : '—';
+}
 
 // --- СТАРТ ---
 applyTheme();
