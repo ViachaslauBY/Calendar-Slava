@@ -396,18 +396,20 @@ body {
   color: var(--text-on-gold);
   font-weight: 700;
   border-color: var(--accent);
-  box-shadow: 0 4px 15px var(--accent-glow);
+  box-shadow: 0 2px 6px var(--accent-glow);
+  outline: none; /* ← убираем outline по умолчанию */
 }
 
 .day-cell.selected.arsen-shift {
-  box-shadow:
-    0 4px 15px var(--accent-glow),
-    inset 0 0 0 2.5px var(--arsen-color);
+  box-shadow: 0 2px 6px var(--accent-glow); /* ← только внешняя тень */
+  outline: 2px solid var(--arsen-color); /* ← outline вместо inset */
+  outline-offset: -2px; /* ← рисуем внутри ячейки */
 }
+
 .day-cell.selected.adequate-shift {
-  box-shadow:
-    0 4px 15px var(--accent-glow),
-    inset 0 0 0 2.5px var(--adequate-color);
+  box-shadow: 0 2px 6px var(--accent-glow); /* ← только внешняя тень */
+  outline: 2px solid var(--adequate-color); /* ← outline вместо inset */
+  outline-offset: -2px; /* ← рисуем внутри ячейки */
 }
 
 /* ============ КАЛЬКУЛЯТОР ============ */
@@ -801,7 +803,7 @@ body {
 .charts-screen {
   display: flex;
   flex-direction: column;
-  padding: 0 12px;
+  padding: 0 10px;
   gap: 2px;
   width: 100%;
   flex: 1;
@@ -809,7 +811,7 @@ body {
 
 .charts-header {
   background: var(--bg-card);
-
+  margin-bottom: 10px;
   padding: 18px 20px;
   display: flex;
   justify-content: space-between;
@@ -843,6 +845,7 @@ body {
   gap: 10px;
   width: 100%;
   box-sizing: border-box;
+  margin-bottom: 10px;
 }
 
 .stat-card {
@@ -879,6 +882,10 @@ body {
   pointer-events: none;
 }
 
+.right {
+  margin-right: 10px;
+}
+
 .stat-value {
   font-size: 16px;
   font-weight: 600;
@@ -893,6 +900,7 @@ body {
 }
 
 .avg-card {
+  margin-bottom: 10px;
   background: var(--bg-card);
   border-radius: 14px;
   padding: 14px;
@@ -937,7 +945,7 @@ body {
 }
 
 .goal-amount {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--accent);
 }
@@ -1116,7 +1124,7 @@ body {
     border-radius: 12px;
     border: 1px solid var(--border-card);
     box-shadow: var(--shadow-card-mobile);
-    padding: 5px;
+    padding: 3px;
     flex: 1;
     min-height: 0;
     display: flex;
@@ -1151,7 +1159,7 @@ body {
     margin-bottom: 3px;
   }
   .divider {
-    margin: 0 4px;
+    margin: 0 3px;
   }
 
   .entries-list {
@@ -1163,7 +1171,7 @@ body {
   }
 
   .entry-item {
-    padding: 2px;
+    padding: 1px;
     gap: 2px;
     border-radius: 6px;
   }
@@ -1230,7 +1238,7 @@ body {
 
   .stats-grid {
     grid-template-columns: 50% 50%;
-    gap: 8px;
+    gap: 5px;
     width: 100%;
   }
 
@@ -1246,7 +1254,7 @@ body {
 
   .stat-row {
     font-size: 12px;
-    gap: 6px;
+    gap: 10px;
   }
   .stat-icon {
     font-size: 14px;
