@@ -1,21 +1,10 @@
 // --- НАСТРОЙКИ ---
-const START_YEAR = 2026;       // фиксированный минимум (ноябрь 2026)
-const START_MONTH = 10;        // ноябрь (0 = январь, 10 = ноябрь)
-
-// Стартовый месяц — текущий реальный
-const NOW = new Date();
-let currentMonth = NOW.getMonth();
-let currentYear = NOW.getFullYear();
-
-// Если текущий месяц раньше ноября 2026 — начинаем с ноября
-if (currentYear < START_YEAR || (currentYear === START_YEAR && currentMonth < START_MONTH)) {
-  currentMonth = START_MONTH;
-  currentYear = START_YEAR;
-}
+const START_YEAR = 2026;
+const START_MONTH = 10; // ноябрь
 const END_MONTH = 11;
 const END_YEAR = 2040;
 
-const MONTHLY_GOAL = 4000; // Цель на месяц (фиксированная)
+const MONTHLY_GOAL = 4000;
 
 const monthNamesGenitive = [
   'Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня',
@@ -39,17 +28,31 @@ function isAdequateShift(year, month, day) {
 }
 
 // --- СОСТОЯНИЕ ---
+// ДВА независимых месяца — для календаря и для графиков
+const NOW = new Date();
+let calendarMonth = NOW.getMonth();
+let calendarYear = NOW.getFullYear();
+let chartsMonth = NOW.getMonth();
+let chartsYear = NOW.getFullYear();
+
+// Если текущий месяц раньше ноября 2026 — начинаем с ноября
+if (calendarYear < START_YEAR || (calendarYear === START_YEAR && calendarMonth < START_MONTH)) {
+  calendarMonth = START_MONTH;
+  calendarYear = START_YEAR;
+}
+if (chartsYear < START_YEAR || (chartsYear === START_YEAR && chartsMonth < START_MONTH)) {
+  chartsMonth = START_MONTH;
+  chartsYear = START_YEAR;
+}
+
 let currentMode = 'earnings';
 let currentTheme = localStorage.getItem('slava_theme') || 'cream';
 
 let earningsDates = JSON.parse(localStorage.getItem('slava_earningsDates')) || [];
 let earningsData = JSON.parse(localStorage.getItem('slava_earningsData')) || {};
-
 let penaltyDates = JSON.parse(localStorage.getItem('slava_penaltyDates')) || [];
 let penaltyData = JSON.parse(localStorage.getItem('slava_penaltyData')) || {};
-
 let vacationDates = JSON.parse(localStorage.getItem('slava_vacationDates')) || [];
-
 let showArsen = JSON.parse(localStorage.getItem('slava_showArsen')) || false;
 let showAdequate = JSON.parse(localStorage.getItem('slava_showAdequate')) || false;
 
@@ -76,7 +79,6 @@ const legendArsen = document.getElementById('legendArsen');
 const legendAdequate = document.getElementById('legendAdequate');
 const modeBtns = document.querySelectorAll('.mode-btn');
 
-// DOM для экрана графиков
 const statEarningsEl = document.getElementById('statEarnings');
 const statPenaltiesEl = document.getElementById('statPenalties');
 const statWorkDaysEl = document.getElementById('statWorkDays');
@@ -101,7 +103,6 @@ function saveData() {
 
 function applyTheme() {
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  
   if (currentTheme === 'dark') {
     document.body.classList.add('dark-theme');
     themeIcon.textContent = '☀️';
@@ -124,10 +125,11 @@ function formatShortDate(dateKey) {
   return `${day}.${month}.${year}`;
 }
 
-function filterByCurrentMonth(arr) {
+// Параметрический фильтр — принимает год и месяц
+function filterByMonth(arr, year, month) {
   return arr.filter(dk => {
     const [y, m] = dk.split('-').map(Number);
-    return y === currentYear && m - 1 === currentMonth;
+    return y === year && m - 1 === month;
   });
 }
 
@@ -165,15 +167,14 @@ function handleDayClick(dateKey) {
   saveData();
   renderCalendar();
   renderEntries();
-  renderCharts(); // Обновляем графики если открыты
 }
 
 function renderCalendar() {
-  monthYearEl.textContent = `${monthNamesGenitive[currentMonth]} ${currentYear} г.`;
+  monthYearEl.textContent = `${monthNamesGenitive[calendarMonth]} ${calendarYear} г.`;
   calendarDaysEl.innerHTML = '';
 
-  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-  let firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+  let firstDay = new Date(calendarYear, calendarMonth, 1).getDay();
   if (firstDay === 0) firstDay = 6;
   else firstDay -= 1;
 
@@ -188,10 +189,10 @@ function renderCalendar() {
     cell.classList.add('day-cell');
     cell.textContent = day;
 
-    const dateKey = formatDateKey(currentYear, currentMonth, day);
+    const dateKey = formatDateKey(calendarYear, calendarMonth, day);
 
-    if (showArsen && isArsenShift(currentYear, currentMonth, day)) cell.classList.add('arsen-shift');
-    if (showAdequate && isAdequateShift(currentYear, currentMonth, day)) cell.classList.add('adequate-shift');
+    if (showArsen && isArsenShift(calendarYear, calendarMonth, day)) cell.classList.add('arsen-shift');
+    if (showAdequate && isAdequateShift(calendarYear, calendarMonth, day)) cell.classList.add('adequate-shift');
     if (earningsDates.includes(dateKey)) cell.classList.add('selected');
     if (vacationDates.includes(dateKey)) cell.classList.add('vacation');
 
@@ -199,23 +200,32 @@ function renderCalendar() {
     calendarDaysEl.appendChild(cell);
   }
 
+  // ВСЕГДА создаём ровно 42 ячейки (6 строк × 7 дней)
   const totalCells = firstDay + daysInMonth;
   const remaining = 42 - totalCells;
+  
   for (let i = 1; i <= remaining; i++) {
     const cell = document.createElement('div');
     cell.classList.add('day-cell', 'other-month');
     cell.textContent = i;
     calendarDaysEl.appendChild(cell);
   }
-
-  prevBtn.disabled = (currentYear === START_YEAR && currentMonth === START_MONTH);
-  nextBtn.disabled = (currentYear === END_YEAR && currentMonth === END_MONTH);
-  prevBtnCharts.disabled = prevBtn.disabled;
-  nextBtnCharts.disabled = nextBtn.disabled;
+  
+  // Если осталось меньше 42 — добавляем пустые ячейки
+  const currentTotal = calendarDaysEl.children.length;
+  if (currentTotal < 42) {
+    for (let i = currentTotal; i < 42; i++) {
+      const cell = document.createElement('div');
+      cell.classList.add('day-cell', 'empty');
+      calendarDaysEl.appendChild(cell);
+    }
+  }
+  prevBtn.disabled = (calendarYear === START_YEAR && calendarMonth === START_MONTH);
+  nextBtn.disabled = (calendarYear === END_YEAR && calendarMonth === END_MONTH);
 }
 
 function renderEntries() {
-  const currentEarnings = filterByCurrentMonth(earningsDates).sort();
+  const currentEarnings = filterByMonth(earningsDates, calendarYear, calendarMonth).sort();
 
   if (currentEarnings.length === 0) {
     earningsListEl.innerHTML = '<div class="empty-state">Пусто</div>';
@@ -235,7 +245,7 @@ function renderEntries() {
     });
   }
 
-  const currentPenalties = filterByCurrentMonth(penaltyDates).sort();
+  const currentPenalties = filterByMonth(penaltyDates, calendarYear, calendarMonth).sort();
 
   if (currentPenalties.length === 0) {
     penaltiesListEl.innerHTML = '<div class="empty-state">Пусто</div>';
@@ -261,7 +271,6 @@ function renderEntries() {
       earningsData[key] = parseFloat(e.target.value) || 0;
       saveData();
       updateTotal();
-      renderCharts();
     });
   });
 
@@ -271,7 +280,6 @@ function renderEntries() {
       penaltyData[key] = parseFloat(e.target.value) || 0;
       saveData();
       updateTotal();
-      renderCharts();
     });
   });
 
@@ -289,7 +297,6 @@ function renderEntries() {
       saveData();
       renderCalendar();
       renderEntries();
-      renderCharts();
     });
   });
 
@@ -297,8 +304,8 @@ function renderEntries() {
 }
 
 function updateTotal() {
-  const monthEarnings = filterByCurrentMonth(earningsDates);
-  const monthPenalties = filterByCurrentMonth(penaltyDates);
+  const monthEarnings = filterByMonth(earningsDates, calendarYear, calendarMonth);
+  const monthPenalties = filterByMonth(penaltyDates, calendarYear, calendarMonth);
 
   let totalEarnings = 0;
   monthEarnings.forEach(dk => { totalEarnings += earningsData[dk] || 0; });
@@ -325,7 +332,7 @@ function setMode(mode) {
   });
 }
 
-// --- НОВОЕ: Переключение экранов ---
+// --- ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ---
 function switchScreen(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(screenId).classList.add('active');
@@ -347,13 +354,13 @@ document.querySelectorAll('.switch-btn').forEach(btn => {
   });
 });
 
-// --- НОВОЕ: Рендер экрана графиков ---
+// --- РЕНДЕР ГРАФИКОВ (использует chartsMonth/chartsYear) ---
 function renderCharts() {
-  monthYearChartsEl.textContent = `${monthNamesGenitive[currentMonth]} ${currentYear} г.`;
+  monthYearChartsEl.textContent = `${monthNamesGenitive[chartsMonth]} ${chartsYear} г.`;
 
-  const monthEarnings = filterByCurrentMonth(earningsDates);
-  const monthPenalties = filterByCurrentMonth(penaltyDates);
-  const monthVacation = filterByCurrentMonth(vacationDates);
+  const monthEarnings = filterByMonth(earningsDates, chartsYear, chartsMonth);
+  const monthPenalties = filterByMonth(penaltyDates, chartsYear, chartsMonth);
+  const monthVacation = filterByMonth(vacationDates, chartsYear, chartsMonth);
 
   let totalEarnings = 0;
   monthEarnings.forEach(dk => { totalEarnings += earningsData[dk] || 0; });
@@ -371,17 +378,14 @@ function renderCharts() {
   statVacationDaysEl.textContent = `${vacationDays} ${getDaysWord(vacationDays)}`;
   statAvgPerDayEl.textContent = `${avgPerDay.toLocaleString('ru-RU')} Br/день`;
 
-    // Прогресс-бар (учитываем штрафы!)
-  const netEarnings = totalEarnings - totalPenalties;  // итого за вычетом штрафов
+  // Прогресс-бар (с учётом штрафов)
+  const netEarnings = totalEarnings - totalPenalties;
   const progress = Math.min((netEarnings / MONTHLY_GOAL) * 100, 100);
   const remaining = Math.max(MONTHLY_GOAL - netEarnings, 0);
 
   progressFillEl.style.width = `${progress}%`;
-  
-  // Убираем все классы цветов
   progressFillEl.classList.remove('low', 'mid', 'high', 'done');
-  
-  // Добавляем нужный класс
+
   if (netEarnings >= MONTHLY_GOAL) {
     progressFillEl.classList.add('done');
   } else if (progress >= 80) {
@@ -401,32 +405,33 @@ function renderCharts() {
 function getDaysWord(n) {
   const lastTwo = n % 100;
   const lastOne = n % 10;
-  
   if (lastTwo >= 11 && lastTwo <= 19) return 'дней';
   if (lastOne === 1) return 'день';
   if (lastOne >= 2 && lastOne <= 4) return 'дня';
   return 'дней';
 }
 
-// --- СОБЫТИЯ ---
-function changeMonth(delta) {
-  currentMonth += delta;
-  if (currentMonth > 11) {
-    currentMonth = 0;
-    currentYear++;
-  } else if (currentMonth < 0) {
-    currentMonth = 11;
-    currentYear--;
-  }
+// --- ДВЕ НЕЗАВИСИМЫЕ ФУНКЦИИ ЛИСТАНИЯ ---
+function changeCalendarMonth(delta) {
+  calendarMonth += delta;
+  if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+  else if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
   renderCalendar();
   renderEntries();
+}
+
+function changeChartsMonth(delta) {
+  chartsMonth += delta;
+  if (chartsMonth > 11) { chartsMonth = 0; chartsYear++; }
+  else if (chartsMonth < 0) { chartsMonth = 11; chartsYear--; }
   renderCharts();
 }
 
-prevBtn.addEventListener('click', () => changeMonth(-1));
-nextBtn.addEventListener('click', () => changeMonth(1));
-prevBtnCharts.addEventListener('click', () => changeMonth(-1));
-nextBtnCharts.addEventListener('click', () => changeMonth(1));
+// --- СОБЫТИЯ ---
+prevBtn.addEventListener('click', () => changeCalendarMonth(-1));
+nextBtn.addEventListener('click', () => changeCalendarMonth(1));
+prevBtnCharts.addEventListener('click', () => changeChartsMonth(-1));
+nextBtnCharts.addEventListener('click', () => changeChartsMonth(1));
 
 themeToggleBtn.addEventListener('click', () => {
   currentTheme = currentTheme === 'cream' ? 'dark' : 'cream';

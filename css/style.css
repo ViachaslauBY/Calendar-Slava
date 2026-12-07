@@ -54,7 +54,6 @@
   --penalty-color: #dc5050;
   --delete-color: #dc5050;
 
-  /* Цвета прогресс-бара */
   --progress-low: #ef4444;
   --progress-mid: #f59e0b;
   --progress-high: #10b981;
@@ -136,7 +135,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0; /* убираем большие отступы */
+  padding: 0;
   color: var(--text-main);
   transition:
     background 0.3s ease,
@@ -146,21 +145,21 @@ body {
 .container {
   width: 100%;
   max-width: 600px;
-  min-width: 320px; /* ← фиксированный минимум */
+  min-width: 320px;
   height: 100%;
   max-height: none;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
   padding: 0 12px;
   flex: 1;
-  box-sizing: border-box; /* ← чтобы padding не влиял на ширину */
+  box-sizing: border-box;
 }
 
 /* ============ ЭКРАНЫ ============ */
 .screen {
   display: none;
-  height: 100dvh; /* динамическая высота viewport */
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -169,12 +168,13 @@ body {
   flex-direction: column;
 }
 
-/* ============ ПЕРЕКЛЮЧАТЕЛЬ ЭКРАНОВ (НОВОЕ) ============ */
+/* ============ ПЕРЕКЛЮЧАТЕЛЬ ЭКРАНОВ ============ */
 .screen-switcher {
   display: flex;
   justify-content: center;
   gap: 16px;
-  padding: 12px 0 8px;
+  padding: 8px 0 4px;
+  background: var(--bg-card-header);
 }
 
 .switch-btn {
@@ -217,7 +217,8 @@ body {
   box-shadow: var(--shadow-card);
   overflow: hidden;
   border: 1px solid var(--border-card);
-  flex-shrink: 0;
+  flex: 1;
+  min-height: 0;
   transition:
     background 0.3s ease,
     border-color 0.3s ease;
@@ -231,12 +232,12 @@ body {
   align-items: center;
   border-bottom: 1px solid var(--border-soft);
   transition: background 0.3s ease;
+  position: relative;
 }
 
 .header-title-wrapper {
   display: flex;
   align-items: center;
-  gap: 16px; /* было 10px */
   flex: 1;
   justify-content: center;
 }
@@ -250,7 +251,12 @@ body {
   margin: 0;
 }
 
+/* Кнопка темы — фиксированная позиция */
 .theme-toggle {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -263,12 +269,13 @@ body {
   transition: all 0.3s ease;
   padding: 0;
   flex-shrink: 0;
+  z-index: 10;
 }
 
 .theme-toggle:hover {
   background: var(--bg-btn-hover);
   border-color: var(--accent);
-  transform: scale(1.1);
+  transform: translateY(-50%) scale(1.1);
   box-shadow: var(--shadow-btn);
 }
 
@@ -290,6 +297,7 @@ body {
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  flex-shrink: 0;
 }
 
 .nav-btn:hover:not(:disabled) {
@@ -321,13 +329,14 @@ body {
   letter-spacing: 0.5px;
 }
 
+/* Календарь БЕЗ фиксированной высоты — ячейки квадратные автоматически */
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   grid-template-rows: repeat(6, 1fr);
   gap: 8px;
   padding: 12px;
-  height: 340px;
+  height: 380px; /* было 320px — увеличиваем */
 }
 
 .day-cell {
@@ -406,7 +415,7 @@ body {
 .calculator {
   background: var(--bg-card);
   border-radius: 20px;
-  padding: 16px;
+  padding: 12px;
   box-shadow: var(--shadow-card);
   border: 1px solid var(--border-card);
   flex: 1;
@@ -424,7 +433,7 @@ body {
   font-weight: 600;
   color: var(--accent);
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -441,7 +450,7 @@ body {
 .modes {
   display: flex;
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   flex-shrink: 0;
 }
 
@@ -486,16 +495,18 @@ body {
   gap: 0;
   flex: 1;
   min-height: 0;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
+  width: 100%;
+  overflow: hidden;
 }
 
 .column {
-  flex: 1;
+  flex: 1 1 0; /* ← фиксированная ширина 50% */
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  min-width: 0; /* ← важно! позволяет сжиматься */
+  width: 50%; /* ← ровно половина */
 }
 
 .column-title {
@@ -533,7 +544,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding-right: 3px;
+  width: 100%; /* ← фиксированная ширина */
 }
 
 .entries-list::-webkit-scrollbar {
@@ -565,7 +576,8 @@ body {
   border-radius: 7px;
   border: 1px solid var(--border-soft);
   transition: all 0.2s ease;
-  flex-shrink: 0;
+  width: 100%; /* ← фиксированная ширина */
+  box-sizing: border-box;
 }
 
 .entry-item:hover {
@@ -592,6 +604,10 @@ body {
   font-size: 11px;
   font-weight: 600;
   color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%; /* ← фиксированная ширина */
 }
 
 .penalties-column .entry-date {
@@ -631,6 +647,7 @@ body {
   font-size: 12px;
   outline: none;
   transition: all 0.2s ease;
+  box-sizing: border-box;
 }
 
 .entry-input:focus {
@@ -659,7 +676,7 @@ body {
   border-radius: 8px;
   border: 1px solid var(--border-soft);
   flex-shrink: 0;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .total-row {
@@ -767,13 +784,13 @@ body {
   white-space: nowrap;
 }
 
-/* ============ ЭКРАН ГРАФИКОВ (НОВОЕ) ============ */
+/* ============ ЭКРАН ГРАФИКОВ ============ */
 .charts-container {
   overflow-y: auto;
   padding-bottom: 20px;
   width: 100%;
-  max-width: none; /* ← убираем ограничение */
-  margin: 0; /* ← убираем центрирование */
+  max-width: none;
+  margin: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -785,8 +802,7 @@ body {
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  flex: 1; /* растягивается */
-  justify-content: flex-start; /* контент сверху */
+  flex: 1;
 }
 
 .charts-header {
@@ -798,6 +814,7 @@ body {
   align-items: center;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card-mobile);
+  position: relative;
 }
 
 .charts-header h2 {
@@ -807,12 +824,12 @@ body {
   margin: 0;
 }
 
-/* Статистика в 2 колонки */
+/* Статистика */
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  width: 100%; /* ← на всю ширину */
+  width: 100%;
 }
 
 .stat-card {
@@ -824,7 +841,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 100%; /* ← на всю ширину */
+  width: 100%;
   box-sizing: border-box;
 }
 
@@ -848,13 +865,6 @@ body {
   pointer-events: none;
 }
 
-/* Иконка цели — чуть крупнее */
-.goal-icon {
-  height: 22px;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-
 .stat-value {
   font-weight: 600;
   color: var(--text-main);
@@ -867,7 +877,6 @@ body {
   color: var(--penalty-color);
 }
 
-/* Средний доход отдельно */
 .avg-card {
   background: var(--bg-card);
   border-radius: 14px;
@@ -879,18 +888,17 @@ body {
   justify-content: center;
   gap: 10px;
   font-size: 14px;
-  width: 100%; /* ← на всю ширину */
+  width: 100%;
   box-sizing: border-box;
 }
 
-/* Прогресс-бар цели */
 .goal-card {
   background: var(--bg-card);
   border-radius: 14px;
   padding: 16px;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card-mobile);
-  width: 100%; /* ← на всю ширину */
+  width: 100%;
   box-sizing: border-box;
 }
 
@@ -905,6 +913,13 @@ body {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-main);
+  display: flex;
+  align-items: center;
+}
+
+.goal-icon {
+  height: 22px;
+  margin-right: 6px;
 }
 
 .goal-amount {
@@ -931,7 +946,6 @@ body {
   min-width: 0;
 }
 
-/* Цвета прогресс-бара */
 .progress-fill.low {
   background: var(--progress-low);
 }
@@ -972,23 +986,23 @@ body {
   .container {
     width: 100%;
     max-width: none;
-    min-width: 0; /* ← убираем минимум */
+    min-width: 0;
     height: 100%;
     max-height: none;
-    padding: 0 8px;
-    gap: 6px;
+    padding: 0 4px;
+    gap: 4px;
   }
 
   .calendar {
     border-radius: 12px;
     border: 1px solid var(--border-card);
     box-shadow: var(--shadow-card-mobile);
-    flex: 1; /* было flex-shrink: 0 — теперь растягивается */
+    flex: 1;
     min-height: 0;
   }
 
   .screen-switcher {
-    padding: 10px 0 6px;
+    padding: 10px 0 5px;
     gap: 12px;
   }
 
@@ -1004,18 +1018,21 @@ body {
   }
 
   .calendar-header {
-    padding: 10px 12px;
+    padding: 5px 12px;
   }
   .calendar-header h2 {
     font-size: 16px;
   }
+
   .theme-toggle {
+    right: 50px;
     width: 28px;
     height: 28px;
   }
   .theme-icon {
     font-size: 14px;
   }
+
   .nav-btn {
     width: 32px;
     height: 32px;
@@ -1030,9 +1047,9 @@ body {
   }
 
   .calendar-days {
-    height: auto;
-    padding: 8px;
-    gap: 6px;
+    padding: 6px;
+    gap: 5px;
+    height: 280px; /* добавляем фиксированную высоту */
   }
 
   .day-cell {
@@ -1046,7 +1063,7 @@ body {
     border-radius: 12px;
     border: 1px solid var(--border-card);
     box-shadow: var(--shadow-card-mobile);
-    padding: 10px;
+    padding: 5px 10px;
     flex: 1;
     min-height: 0;
     display: flex;
@@ -1056,17 +1073,10 @@ body {
 
   .calculator-title {
     font-size: 14px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
   .title-icon {
     height: 18px;
-  }
-
-  .charts-container {
-    max-width: none;
-    padding: 0 4px 20px;
-    flex: 1;
-    width: 100%;
   }
 
   .modes {
@@ -1082,13 +1092,10 @@ body {
     height: 14px;
   }
 
-  .columns {
-    margin-bottom: 8px;
-  }
   .column-title {
     font-size: 10px;
-    padding: 4px;
-    margin-bottom: 4px;
+    padding: 3px;
+    margin-bottom: 3px;
   }
   .divider {
     margin: 0 4px;
@@ -1096,7 +1103,6 @@ body {
 
   .entries-list {
     gap: 4px;
-    padding-right: 2px;
   }
   .empty-state {
     font-size: 10px;
@@ -1104,7 +1110,7 @@ body {
   }
 
   .entry-item {
-    padding: 5px 6px;
+    padding: 4px;
     gap: 2px;
     border-radius: 6px;
   }
@@ -1112,7 +1118,7 @@ body {
     font-size: 10px;
   }
   .entry-input {
-    padding: 3px 6px;
+    padding: 3px;
     font-size: 11px;
     border-radius: 4px;
   }
@@ -1153,7 +1159,7 @@ body {
     font-size: 10px;
   }
 
-  /* Мобильная версия графиков */
+  /* Графики мобильная */
   .charts-header {
     padding: 10px 12px;
   }
@@ -1171,33 +1177,16 @@ body {
   .stat-icon {
     font-size: 14px;
   }
-
   .stat-icon-img {
     height: 18px;
-  }
-
-  .goal-icon {
-    height: 20px;
-  }
-
-  .stat-icon-img {
-    height: 20px;
-    width: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-    pointer-events: none;
-  }
-
-  /* Иконка цели — чуть крупнее */
-  .goal-icon {
-    height: 22px;
-    margin-right: 6px;
-    vertical-align: middle;
   }
 
   .avg-card {
     padding: 10px;
     font-size: 13px;
+  }
+  .goal-icon {
+    height: 20px;
   }
 
   .goal-card {
@@ -1221,11 +1210,12 @@ body {
 
 @media (max-width: 360px) {
   body {
-    padding: 5px;
+    padding: 0;
   }
   .calendar-days {
-    gap: 5px;
-    padding: 6px;
+    gap: 8px;
+    padding: 10px;
+    height: 275px;
   }
   .day-cell {
     font-size: 12px;
