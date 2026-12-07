@@ -376,7 +376,7 @@ function renderCharts() {
   statPenaltiesEl.textContent = `${totalPenalties.toLocaleString('ru-RU')} Br`;
   statWorkDaysEl.textContent = `${workDays} ${getShiftsWord(workDays)}`;  // ← смены
   statVacationDaysEl.textContent = `${vacationDays} ${getDaysWord(vacationDays)}`;  // ← дни (без изменений)
-  statAvgPerDayEl.textContent = `${avgPerDay.toLocaleString('ru-RU')} Br/смену`;
+  statAvgPerDayEl.textContent = `Средний: ${avgPerDay.toLocaleString('ru-RU')} Br/в смену`;
 
   // Прогресс-бар (с учётом штрафов)
   const netEarnings = totalEarnings - totalPenalties;

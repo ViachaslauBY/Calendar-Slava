@@ -811,7 +811,7 @@ body {
 
 .charts-header {
   background: var(--bg-card);
-  margin-bottom: 10px;
+  margin-bottom: 7px;
   padding: 18px 20px;
   display: flex;
   justify-content: space-between;
@@ -845,7 +845,7 @@ body {
   gap: 10px;
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 }
 
 .stat-card {
@@ -875,7 +875,7 @@ body {
 }
 
 .stat-icon-img {
-  height: 30px;
+  height: 25px;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -900,7 +900,7 @@ body {
 }
 
 .avg-card {
-  margin-bottom: 10px;
+  margin-bottom: 7px;
   background: var(--bg-card);
   border-radius: 14px;
   padding: 14px;
@@ -1034,7 +1034,7 @@ body {
   background: var(--bg-card);
   border-radius: 14px;
   padding: 14px;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card-mobile);
   width: 100%;
@@ -1048,7 +1048,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 7px;
   text-align: center;
 }
 
@@ -1216,7 +1216,7 @@ body {
   }
 
   .calendar-days {
-    padding: 10px;
+    padding: 15px;
     gap: 8px;
     height: 270px; /* добавляем фиксированную высоту */
   }
@@ -1394,11 +1394,7 @@ body {
   body {
     padding: 0;
   }
-  .calendar-days {
-    gap: 8px;
-    padding: 10px;
-    height: 275px;
-  }
+
   .day-cell {
     font-size: 12px;
   }
